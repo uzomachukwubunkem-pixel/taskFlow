@@ -8,18 +8,19 @@ import Tasks from "../../pages/Task";
 import Home from "../../pages/Home";
 import ProtectedRoute from "../ProtectedRoute";
 import CalendarPage from "../../pages/CalendarPage";
+import PublicRoute from "./PublicRoute";
 const AppRouter = () => {
   return (
     <>
       <Routes>
         
-<Route path="/login" element={<Login/>}/>
+<Route path="/login" element={ <PublicRoute>  <Login/></PublicRoute>  }/>
 <Route path="*" element={<Error404/>}/>
 <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
 <Route path="/calendar" element={<ProtectedRoute><CalendarPage/></ProtectedRoute>}/>
 <Route path="/projects" element={<ProtectedRoute><Projects/></ProtectedRoute>}/>
 <Route path="/tasks" element={<ProtectedRoute><Tasks/></ProtectedRoute>}/>
-<Route path="/signup" element={<Signup/>}/>
+<Route path="/signup" element={<PublicRoute><Signup/></PublicRoute>}/>
 <Route path="/" element={<Home/>}/>
       </Routes>
     </>
